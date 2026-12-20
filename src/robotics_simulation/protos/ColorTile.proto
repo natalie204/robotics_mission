@@ -1,0 +1,32 @@
+#VRML_SIM R2025a utf8
+
+PROTO ColorTile [
+  field SFVec3f translation 0 0 0.001
+  field SFString name "color_tile"
+  field SFColor color 1 0 0
+  field SFVec3f size 0.30 0.30 0.002
+]
+{
+  Solid {
+    translation IS translation
+    name IS name
+
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor IS color
+          roughness 1
+          metalness 0
+        }
+
+        geometry Box {
+          size IS size
+        }
+      }
+    ]
+
+    boundingObject Box {
+      size IS size
+    }
+  }
+}

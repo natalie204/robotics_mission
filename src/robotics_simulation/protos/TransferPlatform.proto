@@ -1,0 +1,32 @@
+#VRML_SIM R2025a utf8
+
+PROTO TransferPlatform [
+  field SFVec3f translation 0 0 0.10
+  field SFVec3f size 2.4 2.4 0.20
+  field SFColor color 0.45 0.48 0.52
+  field SFString name "transfer_platform"
+]
+{
+  Solid {
+    translation IS translation
+    name IS name
+
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor IS color
+          roughness 0.9
+          metalness 0
+        }
+
+        geometry Box {
+          size IS size
+        }
+      }
+    ]
+
+    boundingObject Box {
+      size IS size
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot name="robot1">
+  <webots>
+    <plugin type="robotics_control.youbot_driver.YoubotDriver"/>
+  </webots>
+</robot>

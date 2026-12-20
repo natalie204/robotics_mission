@@ -1,0 +1,259 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "../protos/ColoredCube.proto"
+EXTERNPROTO "../protos/ColorTile.proto"
+EXTERNPROTO "../protos/TransferPlatform.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.31641447488868046 -0.3089172553113126 0.8969124870642877 4.580009830862302
+  position 0.12817473380550615 10.983532731031405 9.423812659252071
+}
+Background {
+  skyColor [
+    0.75 0.8 0.88
+  ]
+}
+DirectionalLight {
+  ambientIntensity 0.5
+  direction -0.3 0.2 -1
+}
+DEF FLOOR Solid {
+  translation 0 0 -0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.82 0.82 0.82
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 8 6 0.1
+      }
+    }
+  ]
+  name "floor"
+  boundingObject Box {
+    size 8 6 0.1
+  }
+}
+DEF WALL_LEFT Solid {
+  translation -4.05 0 0.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.4 0.43 0.48
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 6.2 0.3
+      }
+    }
+  ]
+  name "wall_left"
+  boundingObject Box {
+    size 0.1 6.2 0.3
+  }
+}
+DEF WALL_RIGHT Solid {
+  translation 4.05 0 0.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.4 0.43 0.48
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 6.2 0.3
+      }
+    }
+  ]
+  name "wall_right"
+  boundingObject Box {
+    size 0.1 6.2 0.3
+  }
+}
+DEF WALL_TOP Solid {
+  translation 0 3.05 0.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.4 0.43 0.48
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 8 0.1 0.3
+      }
+    }
+  ]
+  name "wall_top"
+  boundingObject Box {
+    size 8 0.1 0.3
+  }
+}
+DEF WALL_BOTTOM Solid {
+  translation 0 -3.05 0.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.4 0.43 0.48
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 8 0.1 0.3
+      }
+    }
+  ]
+  name "wall_bottom"
+  boundingObject Box {
+    size 8 0.1 0.3
+  }
+}
+DEF CENTER_LINE Solid {
+  translation 0 0 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.02 0.02 0.02
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.025 6 0.002
+      }
+    }
+  ]
+  name "center_line"
+}
+DEF TRANSFER_PLATFORM TransferPlatform {
+}
+DEF CUBE_YELLOW ColoredCube {
+  translation -3 1.8 0.02998037897089228
+  rotation 0.0006893530696901473 -0.006893530696824772 0.99997600172548 2.147371834937969e-14
+  name "cube_yellow"
+  color 1 1 0
+}
+DEF CUBE_RED ColoredCube {
+  translation -2.5 1.8 0.02998038001921881
+  rotation 0.48489153496548837 0.8081525582758198 0.334319670182686 9.158526759632257e-17
+  name "cube_red"
+}
+DEF CUBE_GREEN ColoredCube {
+  translation -2 1.8 0.029980380019218815
+  rotation 0.3174555376212276 0.5555471908371522 0.7684980809257536 1.865202764782872e-16
+  name "cube_green"
+  color 0 1 0
+}
+DEF CUBE_BLUE ColoredCube {
+  translation -1.5 1.8 0.029980380019218805
+  rotation -0.0995766315769834 0.4978831578848971 0.8615084767652287 1.4865911235634695e-16
+  name "cube_blue"
+  color 0 0 1
+}
+DEF TILE_01 ColorTile {
+  translation -3.3 -1.6 0.001
+  name "tile_01"
+  color 1 1 0
+}
+DEF TILE_02 ColorTile {
+  translation -2.92 -1.6 0.001
+  name "tile_02"
+  color 0 1 0
+}
+DEF TILE_03 ColorTile {
+  translation -2.54 -1.6 0.001
+  name "tile_03"
+}
+DEF TILE_04 ColorTile {
+  translation -2.16 -1.6 0.001
+  name "tile_04"
+  color 0 0 1
+}
+DEF TILE_05 ColorTile {
+  translation -3.3 -1.98 0.001
+  name "tile_05"
+  color 0 0 1
+}
+DEF TILE_06 ColorTile {
+  translation -2.92 -1.98 0.001
+  name "tile_06"
+  color 0 1 0
+}
+DEF TILE_07 ColorTile {
+  translation -2.54 -1.98 0.001
+  name "tile_07"
+  color 1 1 0
+}
+DEF TILE_08 ColorTile {
+  translation -2.16 -1.98 0.001
+  name "tile_08"
+}
+DEF TARGET_YELLOW Solid {
+  translation 2.1 1.8 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.8 0.8 0.002
+      }
+    }
+  ]
+  name "target_yellow"
+}
+DEF TARGET_RED Solid {
+  translation 3.2 1.8 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.8 0.8 0.002
+      }
+    }
+  ]
+  name "target_red"
+}
+DEF TARGET_GREEN Solid {
+  translation 2.1 -1.8 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.8 0.8 0.002
+      }
+    }
+  ]
+  name "target_green"
+}
+DEF TARGET_BLUE Solid {
+  translation 3.2 -1.8 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.8 0.8 0.002
+      }
+    }
+  ]
+  name "target_blue"
+}
