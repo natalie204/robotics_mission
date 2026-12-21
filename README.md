@@ -44,8 +44,4 @@ carrying a cube.
 - robotics_mission
 - robotics_bringup
 
-## Development Status
 
-- F00: Environment Verification - Passed
-- F01: Project Initialization - In Progress
-- F02: Environment Construction - Pending
