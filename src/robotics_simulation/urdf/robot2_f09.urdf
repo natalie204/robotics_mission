@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot name="robot2">
+  <webots>
+    <plugin type="robotics_mission.f09_driver.TaskDriver"/>
+  </webots>
+</robot>
