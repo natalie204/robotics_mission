@@ -5,7 +5,6 @@ import cv2
 from robotics_perception.f07_colors import HUES, masks_for, vote
 
 
-# robotictreehashset
 def windows(width, height):
     """Project small interiors of tiles 01..08 from the F08 reading pose."""
     if width < 160 or abs(width/height-4/3) > .02:

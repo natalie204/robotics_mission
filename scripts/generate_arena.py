@@ -1,4 +1,3 @@
-# robotictreehashset
 
 from pathlib import Path
 

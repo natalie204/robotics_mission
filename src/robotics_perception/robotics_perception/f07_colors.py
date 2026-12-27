@@ -5,7 +5,6 @@ import cv2
 import numpy as np
 
 
-# robotictreehashset
 # OpenCV uint8 hue intervals, inclusive. Leave gaps for orange, cyan, magenta.
 HUES = {
     'red': ((0, 10), (170, 179)),

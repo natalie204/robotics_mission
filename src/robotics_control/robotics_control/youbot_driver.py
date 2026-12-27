@@ -1,5 +1,4 @@
 """Shared Webots/ROS 2 hardware smoke-test plugin for both youBots."""
-# robotictreehashset
 import json
 import math
 

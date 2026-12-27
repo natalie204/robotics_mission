@@ -9,7 +9,6 @@ from robotics_perception.f07_colors import HUES, masks_for, vote
 from robotics_perception.f08_matrix import sequence
 
 
-# robotictreehashset
 YAW = -math.pi/2
 READ = (-2.73, -.23)
 AISLE = 2.39
