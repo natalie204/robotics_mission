@@ -17,35 +17,50 @@
 
 بيئة التطوير هي Windows 11 مع WSL2 وUbuntu 24.04 LTS. يعمل Webots R2025a على Windows، وتعمل عقد ROS 2 Jazzy وسكربتات Python 3.12 داخل Ubuntu. يفترض الدليل توفر Webots ROS 2 2025.0.0 وColcon وNumPy وSciPy وOpenCV.
 
-**لنسخة جديدة فقط**، انسخ المشروع إلى مجلد فارغ في WSL. إذا كان المشروع موجوداً لديك، ابدأ من خطوة البناء.
+### تنزيل المشروع
+
+يحتوي الفرع الافتراضي `main` على وضعي التشغيل. نفّذ أمر النسخ مرة واحدة داخل Ubuntu في WSL. إذا كان لديك المشروع بالفعل، انتقل مباشرةً إلى البناء بعد التأكد من أنك تستخدم النسخة المطلوبة.
 
 ```bash
-git clone --branch feature/F21-two-batches https://github.com/natalie204/robotics_mission.git ~/robotics_ws
+git clone --branch main https://github.com/natalie204/robotics_mission.git ~/robotics_ws
 ```
 
-يختار أمر النسخ فرع F21 صراحةً. إذا كانت النسخة النهائية على `main` فيمكن اختيار `--branch main` بدلاً منه.
+### البناء داخل WSL
 
-**البناء** من جذر المشروع. إذا كان Webots مثبتاً في مكان آخر، عدّل المسار المقابل لـ `D:\Webots` في الأمر التالي.
+تفترض الأوامر أن Webots مثبّت على Windows في `D:\Webots`. إذا اختلف موقع التثبيت، عدّل `WEBOTS_HOME` في أوامر البناء وفي كل طرفية جديدة.
 
 ```bash
 cd ~/robotics_ws
 source /opt/ros/jazzy/setup.bash
 export WEBOTS_HOME=/mnt/d/Webots
-./scripts/build.sh
+bash scripts/build.sh
 source install/setup.bash
 ```
 
-**عند فتح طرفية جديدة** بعد البناء، يكفي تنفيذ الأوامر التالية.
+### فتح طرفية جديدة
+
+بعد نجاح البناء، نفّذ الأوامر التالية في كل طرفية جديدة قبل تشغيل أي مهمة أو اختبار.
 
 ```bash
 cd ~/robotics_ws
 source /opt/ros/jazzy/setup.bash
 export WEBOTS_HOME=/mnt/d/Webots
 source install/setup.bash
+```
+
+### التحقق من التجهيز
+
+يمكنك فحص الحزم وملفات المعايرة قبل فتح Webots. يعرض الأمران الأولان مسار كل حزمة، ويعرض الأمر الأخير اسمَي ملفَّي المعايرة إذا كانا موجودين.
+
+```bash
+ros2 pkg prefix webots_ros2_driver
+ros2 pkg prefix robotics_simulation
+python3 -c "import cv2, numpy, scipy, rclpy"
+ls config/f04_robot1.json config/f04_robot2.json
 ```
 
 - شغّل مهمة واحدة في كل مرة. يفتح السكربت عالم Webots ويشغّل متحكّمَي الروبوتين ويغلقهما في النهاية. انتظر اكتمال التنظيف قبل بدء تشغيل جديد.
-- يحتوي مجلد `config/` على ملفَّي معايرة الحركة `f04_robot1.json` و`f04_robot2.json`. راجع [دليل الملاحة](docs/navigation.md) عند تغيير النموذج أو إعدادات الحركة.
+- يحتوي مجلد `config/` على ملفّي معايرة الحركة `f04_robot1.json` و`f04_robot2.json`. راجع [دليل الملاحة](docs/navigation.md) عند تغيير النموذج أو إعدادات الحركة.
 - يسرّع الخيار `--fast` زمن المحاكاة. تعتمد السرعة الفعلية على الجهاز. لمشاهدة الحركة بالزمن العادي احذف الخيار في F14 أو استخدم `--realtime` في F21.
 
 <a id="single"></a>
@@ -88,17 +103,29 @@ python3 scripts/f21.py full --fast --photo 90
 
 ### فحوص التخطيط والوحدات من دون فتح Webots
 
-نفّذ الأوامر بعد تحميل بيئة ROS 2 والمشروع. يفحص تخطيط F14 أربع رحلات في الحالة المختارة، بينما يفحص تخطيط F21 الحالات الست.
+نفّذ الأوامر بعد تحميل بيئة ROS 2 والمشروع.
+
+**المهمة الأساسية (F14)**
+
+يفحص المخطّط مسارات المكعبات الأربعة للحالة المختارة. تغطي اختبارات الوحدات مسارات الحركة، ومنع عبور خط المنتصف بحمولة، والتحقق من هوية المكعب ومنطقته.
 
 ```bash
 python3 scripts/f14.py plan
+python3 -m unittest discover -s src/robotics_mission/test -p 'test_f14.py' -v
+```
+
+**التحدي الإضافي (F21)**
+
+يفحص المخطّط الحالات الست. تظهر رسالة `PASS F21.1 PLAN 6/6` عند نجاح التخطيط.
+
+```bash
 python3 scripts/f21.py plan
 python3 scripts/test_f21.py -v
 python3 scripts/test_f21_r1.py -v
 python3 scripts/test_f21_r2.py -v
 ```
 
-يفحص الاختبار الأول ترتيب الدفعتين وحماية المكعبات الموضوعة. يحاكي اختبارا الروبوتين تأخر بيانات الحساسات ويتحققان من شروط التوقف واستئناف الحركة. نجاح هذه الفحوص لا يثبت نجاح الالتقاط الفعلي داخل Webots.
+يفحص `test_f21.py` ترتيب الدفعتين وحماية المكعبات الموضوعة. يحاكي اختبارا الروبوتين تأخر بيانات الحساسات ويتحققان من شروط التوقف واستئناف الحركة. للتحقق من الالتقاط والتسليم الفعليين، شغّل [المهمة الأساسية](#single) أو [التحدي الإضافي](#dual) داخل Webots.
 
 ### اختبارات جزئية داخل Webots
 
@@ -164,13 +191,23 @@ python3 scripts/f21.py full --case 2 --fast
 
 ### بنية المشروع
 
-توجد أوامر التشغيل في [scripts](scripts/) والعوالم ونماذج الروبوتات في [robotics_simulation](src/robotics_simulation/). تتوزع بقية حزم ROS 2 بين [التحكم](src/robotics_control/) و[الرؤية](src/robotics_perception/) و[منطق المهمة](src/robotics_mission/) و[الواجهات](src/robotics_interfaces/) و[التشغيل](src/robotics_bringup/). يشرح [دليل F21](docs/f21_batches.md) تفاصيل الدفعتين.
+| المجلد | المحتوى |
+| --- | --- |
+| [scripts](scripts/) | أوامر البناء والتشغيل والاختبارات |
+| [config](config/) | إعدادات معايرة الروبوتين |
+| [robotics_simulation](src/robotics_simulation/) | عوالم Webots ونماذج الروبوتات وملفات الإطلاق |
+| [robotics_control](src/robotics_control/) | حركة القاعدة والذراع والماسك |
+| [robotics_perception](src/robotics_perception/) | تصنيف الألوان وقراءة المصفوفة |
+| [robotics_mission](src/robotics_mission/) | تخطيط المهام وتنفيذها وتنسيق التسليم |
+| [robotics_interfaces](src/robotics_interfaces/) | واجهات ROS 2 |
+| [robotics_bringup](src/robotics_bringup/) | حزمة تشغيل النظام |
+| [docs](docs/) | [دليل التسليم الفردي](docs/f14_delivery.md) و[دليل الدفعتين](docs/f21_batches.md) |
 
 <a id="logs"></a>
 
 ## مراجعة آخر تشغيل لـ F21
 
-يحتوي `latest.txt` على مسار آخر سجل، وقد يكون لتشغيل جزئي. افحص اسم الملف أولاً. يسجّل `full.log` المهمة الكاملة و`return.log` اختبار العودة.
+بعد تشغيل `full` أو `return`، يحتوي `latest.txt` على مسار آخر سجل، وقد يكون لتشغيل جزئي. افحص اسم الملف أولاً. يسجّل `full.log` المهمة الكاملة و`return.log` اختبار العودة.
 
 ```bash
 log=$(cat ~/robotics_logs/f21/latest.txt)
